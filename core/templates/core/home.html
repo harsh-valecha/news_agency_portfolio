@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+    <div class="lg:col-span-2">
+        {% if featured %}
+            {% for art in featured %}
+                <div class="mb-16 group cursor-pointer" onclick="location.href='{% url 'article_detail' art.slug %}'">
+                    {% if art.image %}
+                        <img src="{{ art.image }}" class="w-full h-96 object-cover grayscale hover:grayscale-0 transition-all duration-500 ease-in-out mb-6 paper-border">
+                    {% else %}
+                        <div class="w-full h-96 bg-gray-200 mb-6 paper-border flex items-center justify-center text-gray-400 italic">Image Placeholder</div>
+                    {% endif %}
+                    <div class="text-xs uppercase tracking-widest text-gray-500 mb-2">{{ art.category.name }}</div>
+                    <h2 class="text-4xl md:text-5xl font-bold serif mb-4 group-hover:underline decoration-1 underline-offset-4">
+                        {{ art.title }}
+                    </h2>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4 line-clamp-3">
+                        {{ art.content|truncatewords:30 }}
+                    </p>
+                    <div class="text-xs font-semibold text-gray-400 uppercase">
+                        {{ art.published_date|date:"M d, Y" }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="py-20 text-center italic text-gray-500">
+                No featured stories at the moment.
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="lg:col-span-1">
+        <div class="sticky top-12 space-y-12">
+            <section class="paper-border p-6 bg-white paper-shadow">
+                <h3 class="text-xl font-bold serif uppercase border-b border-black pb-2 mb-6">The Manifesto</h3>
+                <p class="text-sm text-gray-600 leading-relaxed italic">
+                    "Truth is the only currency that matters in a world of noise. We strive to provide clarity, depth, and unwavering integrity in every word we publish."
+                </p>
+            </section>
+
+            <section>
+                <h3 class="text-xl font-bold serif uppercase border-b border-black pb-2 mb-6">Latest Updates</h3>
+                <div class="space-y-6">
+                    {% for art in featured|slice:"1:" %}
+                        <a href="{% url 'article_detail' art.slug %}" class="block group">
+                            <div class="text-xs uppercase tracking-widest text-gray-500 mb-1">{{ art.category.name }}</div>
+                            <h4 class="text-lg font-semibold serif group-hover:underline">{{ art.title }}</h4>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

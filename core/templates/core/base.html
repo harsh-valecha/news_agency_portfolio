@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}The Daily Chronicle | News Agency{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdfcf8;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+        }
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .paper-border {
+            border: 1px solid #d1d1d1;
+        }
+        .paper-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #1a1a1a;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <nav class="border-b border-gray-200 py-8 px-6 md:px-12 bg-[#fdfcf8]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <a href="{% url 'home' %}" class="text-3xl font-black serif tracking-tighter uppercase italic">
+                The Daily Chronicle
+            </a>
+            <div class="flex gap-8 text-sm font-medium uppercase tracking-widest">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'portfolio' %}" class="nav-link">Portfolio</a>
+                <a href="{% url 'about' %}" class="nav-link">About</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full px-6 md:px-12 py-12">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-gray-200 py-12 px-6 md:px-12 bg-[#fdfcf8] text-center">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-sm text-gray-500 uppercase tracking-widest">
+                &copy; {% now "Y" %} The Daily Chronicle. All rights reserved.
+            </p>
+            <div class="mt-4 flex justify-center gap-4 text-xs text-gray-400 uppercase">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

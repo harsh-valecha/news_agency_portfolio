@@ -1,0 +1,37 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Portfolio | The Daily Chronicle{% endblock %}
+
+{% block content %}
+<div class="mb-16 text-center max-w-2xl mx-auto">
+    <h1 class="text-5xl font-black serif mb-6 italic">The Archive</h1>
+    <p class="text-gray-600 leading-relaxed">
+        A comprehensive collection of our investigative reports, feature stories, and editorial pieces. 
+        Filtering through the noise to bring you the essence of the story.
+    </p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+    {% for art in articles %}
+        <div class="group cursor-pointer border-b border-gray-200 pb-8" onclick="location.href='{% url 'article_detail' art.slug %}'">
+            {% if art.image %}
+                <img src="{{ art.image }}" class="w-full h-64 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 mb-6 paper-border">
+            {% else %}
+                <div class="w-full h-64 bg-gray-200 mb-6 paper-border flex items-center justify-center text-gray-400 italic">Image Placeholder</div>
+            {% endif %}
+            <div class="text-xs uppercase tracking-widest text-gray-500 mb-2">{{ art.category.name }}</div>
+            <h3 class="text-2xl font-bold serif mb-3 group-hover:underline decoration-1 underline-offset-4">
+                {{ art.title }}
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-2">
+                {{ art.content|truncatewords:20 }}
+            </p>
+            <div class="text-xs font-semibold text-gray-400 uppercase">
+                {{ art.published_date|date:"M d, Y" }}
+            </div>
+        </div>
+    {% empty %}
+        <p class="col-span-full text-center italic text-gray-500 py-20">No articles found in the archive.</p>
+    {% endfor %}
+</div>
+{% endblock %}

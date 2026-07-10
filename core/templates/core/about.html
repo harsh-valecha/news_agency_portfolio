@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About | The Daily Chronicle{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-5xl font-black serif mb-12 italic text-center">Our Legacy</h1>
+    
+    <div class="space-y-12 text-lg text-gray-700 leading-relaxed">
+        <p class="first-letter:text-6xl first-letter:font-bold first-letter:serif first-letter:mr-3 first-letter:float-left">
+            Founded in the heart of the city, The Daily Chronicle began as a small independent press dedicated to the truth. 
+            Over the decades, we have evolved into a premiere news agency, known for our uncompromising pursuit of 
+            factual accuracy and our commitment to the public interest.
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 my-12">
+            <div class="paper-border p-8 bg-white paper-shadow">
+                <h3 class="text-xl font-bold serif uppercase mb-4 border-b border-black pb-2">Our Mission</h3>
+                <p class="text-sm text-gray-600 italic">
+                    To empower citizens with knowledge, to challenge the powerful with evidence, and to document the 
+                    human experience in all its complexity.
+                </p>
+            </div>
+            <div class="paper-border p-8 bg-white paper-shadow">
+                <h3 class="text-xl font-bold serif uppercase mb-4 border-b border-black pb-2">Our Values</h3>
+                <p class="text-sm text-gray-600 italic">
+                    Integrity, Independence, and Intellectual Curiosity. We believe that a free press is the bedrock 
+                    of a functioning democracy.
+                </p>
+            </div>
+        </div>
+
+        <p>
+            Our team consists of seasoned journalists, bold photographers, and meticulous editors who believe that 
+            storytelling is an art form and journalism is a public service. We don't just report the news; we 
+            contextualize it.
+        </p>
+    </div>
+</div>
+{% endblock %}
