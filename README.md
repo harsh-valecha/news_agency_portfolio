@@ -83,7 +83,14 @@ python manage.py runserver
 ```
 The site will be available at `http://127.0.0.1:8000`.
 
-**Run E2E Tests:**
+**Run:**
+- Server: `python manage.py runserver`
+- E2E Tests: `npx playwright test`
+
+**Features:**
+- Article Management: Category-based news articles with images.
+- Contact Form: Users can send messages via the contact page (saved to `ContactMessage` model).
+- E2E Testing: Automated tests using Playwright, integrated with GitHub Actions. E2E Tests:**
 ```bash
 npx playwright test
 ```
