@@ -4,36 +4,56 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-
 jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    
+
     - uses: actions/setup-node@v6
       with:
         node-version: 20
         cache: 'npm'
-        
+
     - name: Install dependencies
-      run: npm ci --omit=optional
-      
+      run: npm ci
+      env:
+        NPM_CONFIG_OMIT: optional
+
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
-      
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
     - name: Start Server
       run: |
         python3 -m venv venv
         source venv/bin/activate
         pip install -r requirements.txt
         python manage.py migrate
-        python manage.py runserver 8000 &
-        
+        nohup python manage.py runserver 8000 > server.log 2>&1 &
+
+    - name: Wait for server
+      run: |
+        for i in $(seq 1 30); do
+          if curl -s http://localhost:8000 > /dev/null; then
+            echo "Server is up"
+            exit 0
+          fi
+          echo "Waiting for server... ($i)"
+          sleep 1
+        done
+        echo "Server did not start in time"
+        cat server.log
+        exit 1
+
     - name: Run Playwright tests
       run: npx playwright test
-      
+
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
       if: always()
