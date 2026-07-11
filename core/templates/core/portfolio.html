@@ -15,7 +15,7 @@
     {% for art in articles %}
         <div class="group cursor-pointer border-b border-gray-200 pb-8" onclick="location.href='{% url 'article_detail' art.slug %}'">
             {% if art.image %}
-                <img src="{{ art.image }}" class="w-full h-64 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 mb-6 paper-border">
+                <img src="{{ art.image.url }}" class="w-full h-64 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 mb-6 paper-border">
             {% else %}
                 <div class="w-full h-64 bg-gray-200 mb-6 paper-border flex items-center justify-center text-gray-400 italic">Image Placeholder</div>
             {% endif %}

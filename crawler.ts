@@ -14,7 +14,7 @@ async function generateSpecs() {
     if (!fs.existsSync('e2e')) fs.mkdirSync('e2e');
 
     for (const route of uniqueRoutes) {
-      const routeName = route.replace('http://127.0.0.1:8000', '').replace(/\//g, '_').replace(/[^a-zA-Z0-9_]/g, '') || 'home';
+      const routeName = route.replace('http://127.0.0.1:8000', '').replace(/\/\//g, '_').replace(/[^a-zA-Z0-9_]/g, '') || 'home';
       const content = `
 import { test } from '@playwright/test';
 import { validatePage, testForm } from './helpers';
@@ -26,8 +26,9 @@ test('Route: ${route}', async ({ page }) => {
   // Try to find any forms on the page to test
   const forms = await page.locator('form').all();
   for (const form of forms) {
-    const selector = await form.getAttribute('id') || 'form';
-    await testForm(page, '#' + selector);
+    const id = await form.getAttribute('id');
+    const selector = id ? '#' + id : 'form';
+    await testForm(page, selector);
   }
 });`;
       fs.writeFileSync(`e2e/${routeName}.spec.ts`, content);

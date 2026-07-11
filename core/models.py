@@ -11,7 +11,7 @@ class NewsArticle(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)
     content = models.TextField()
-    image = models.URLField(max_length=500, blank=True, null=True)
+    image = models.ImageField(upload_to='articles/', blank=True, null=True)
     published_date = models.DateTimeField(auto_now_add=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='articles')
     is_featured = models.BooleanField(default=False)
@@ -21,3 +21,12 @@ class NewsArticle(models.Model):
 
     class Meta:
         ordering = ['-published_date']
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Message from {self.name} ({self.email})"

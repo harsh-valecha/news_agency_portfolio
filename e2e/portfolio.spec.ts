@@ -9,7 +9,8 @@ test('Route: http://127.0.0.1:8000/portfolio/', async ({ page }) => {
   // Try to find any forms on the page to test
   const forms = await page.locator('form').all();
   for (const form of forms) {
-    const selector = await form.getAttribute('id') || 'form';
-    await testForm(page, '#' + selector);
+    const id = await form.getAttribute('id');
+    const selector = id ? '#' + id : 'form';
+    await testForm(page, selector);
   }
 });

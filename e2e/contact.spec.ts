@@ -2,14 +2,15 @@
 import { test } from '@playwright/test';
 import { validatePage, testForm } from './helpers';
 
-test('Route: http://127.0.0.1:8000/#', async ({ page }) => {
-  await page.goto('http://127.0.0.1:8000/#');
+test('Route: http://127.0.0.1:8000/contact/', async ({ page }) => {
+  await page.goto('http://127.0.0.1:8000/contact/');
   await validatePage(page);
   
   // Try to find any forms on the page to test
   const forms = await page.locator('form').all();
   for (const form of forms) {
-    const selector = await form.getAttribute('id') || 'form';
-    await testForm(page, '#' + selector);
+    const id = await form.getAttribute('id');
+    const selector = id ? '#' + id : 'form';
+    await testForm(page, selector);
   }
 });

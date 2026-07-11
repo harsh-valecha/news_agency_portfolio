@@ -17,7 +17,7 @@
     </div>
 
     {% if article.image %}
-        <img src="{{ article.image }}" class="w-full h-auto object-cover mb-12 paper-border grayscale hover:grayscale-0 transition-all duration-500">
+        <img src="{{ article.image.url }}" class="w-full h-auto object-cover mb-12 paper-border grayscale hover:grayscale-0 transition-all duration-500">
     {% endif %}
 
     <div class="text-xl text-gray-800 leading-relaxed space-y-6 serif">
@@ -25,7 +25,9 @@
     </div>
 
     <div class="mt-16 pt-8 border-t border-gray-200">
-        <a href="{% url 'portfolio' %}" class="text-sm font-bold uppercase tracking-widest hover:underline">← Back to Archive</a>
+        <a href="{% url 'portfolio' %}" class="text-sm font-bold uppercase tracking-widest hover:underline">
+            ← Back to Archive
+        </a>
     </div>
 </article>
 {% endblock %}
