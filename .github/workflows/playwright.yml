@@ -11,14 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
+    
     - uses: actions/setup-node@v6
       with:
         node-version: 20
         cache: 'npm'
+        
     - name: Install dependencies
       run: npm ci --omit=optional
+      
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
+      
     - name: Start Server
       run: |
         python3 -m venv venv
@@ -26,8 +30,10 @@ jobs:
         pip install -r requirements.txt
         python manage.py migrate
         python manage.py runserver 8000 &
+        
     - name: Run Playwright tests
       run: npx playwright test
+      
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
       if: always()
